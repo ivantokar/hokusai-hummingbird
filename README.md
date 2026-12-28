@@ -22,6 +22,8 @@ This package is a thin layer. Streaming, cancellation and limits are Hokusai's o
 ```bash
 # macOS
 brew install vips cairo pkg-config
+# Homebrew's libvips needs libarchive, which is keg-only: let pkg-config find it
+export PKG_CONFIG_PATH="$(brew --prefix libarchive)/lib/pkgconfig:$PKG_CONFIG_PATH"
 
 # Ubuntu/Debian (libvips must be 8.16 or newer; build it if your distribution is older)
 sudo apt install libvips-dev libcairo2-dev pkg-config
